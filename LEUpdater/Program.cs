@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
@@ -17,7 +18,7 @@ namespace LEUpdater
             auto = args.Length != 0;
 
             // Check new version every week.
-            if (auto && int.Parse(DateTime.Now.ToString("yyyyMMdd")) - GlobalHelper.GetLastUpdate() < 7)
+            if (auto && HasCheckedRecently())
             {
                 Environment.Exit(0);
             }
@@ -55,6 +56,19 @@ namespace LEUpdater
             ApplicationUpdater.CheckApplicationUpdate(appVer, _notifyIcon);
 
             Application.Run();
+        }
+
+        private static bool HasCheckedRecently()
+        {
+            DateTime lastUpdateDate;
+            var lastUpdate = GlobalHelper.GetLastUpdate().ToString("00000000");
+
+            if (!DateTime.TryParseExact(lastUpdate, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out lastUpdateDate))
+            {
+                return false;
+            }
+
+            return DateTime.Today - lastUpdateDate.Date < TimeSpan.FromDays(7);
         }
     }
 }

@@ -1,8 +1,18 @@
 ﻿if(-not (Test-Path env:CI))
 {
-    $signExe = 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.16299.0\x86\signtool.exe'
-    $files = gci '..\Build\Release\*' -Recurse -Include *.exe,LoaderDll.dll,LocaleEmulator.dll | %{('"{0}"' -f $_.FullName)}
-    $timestampUrl = 'http://time.certum.pl/'
+    $kitsBin = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+    $signExe = Get-ChildItem $kitsBin -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } |
+        Sort-Object { [Version]$_.Directory.Parent.Name } -Descending |
+        Select-Object -First 1 -ExpandProperty FullName
 
-    .$signExe sign /a /v /fd sha256 /t $timestampUrl $files
+    if(-not $signExe)
+    {
+        throw 'signtool.exe was not found. Install the Windows 10/11 SDK signing tools first.'
+    }
+
+    $files = Get-ChildItem '..\Build\Release\*' -Recurse -Include *.exe,LoaderDll.dll,LocaleEmulator.dll | ForEach-Object { $_.FullName }
+    $timestampUrl = 'http://timestamp.digicert.com'
+
+    & $signExe sign /a /v /fd SHA256 /tr $timestampUrl /td SHA256 $files
 }

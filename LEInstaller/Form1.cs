@@ -65,7 +65,7 @@ namespace LEInstaller
         {
             if (Environment.OSVersion.Version.CompareTo(new Version(6, 0)) <= 0)
             {
-                MessageBox.Show(this, "Sorry, Locale Emulator is only for Windows 7, 8/8.1 and 10.",
+                MessageBox.Show(this, "Sorry, Locale Emulator is only for Windows 7, 8/8.1, 10 and 11.",
                     "OS Outdated",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);

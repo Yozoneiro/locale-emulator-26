@@ -14,7 +14,7 @@ Yet Another System Region and Language Simulator
 
 Download available at <https://github.com/xupefei/Locale-Emulator/releases>.
 
-For usage, please read <https://xupefei.github.io/Locale-Emulator/> (in English and 中文).
+For usage, please read <https://xupefei.github.io/Locale-Emulator/> (in English and Chinese).
 
 ## Translate ##
 
@@ -27,12 +27,14 @@ After you translated the above files into your language, please inform me by cre
 
 ## Build ##
 
- 1. Clone the repo using Git.
- 2. Install Microsoft Visual Studio 2015 / 2017.
+ 1. Clone this repo using Git.
+ 2. Install Visual Studio 2022 or Build Tools for Visual Studio 2022 with the `.NET desktop development` workload and the .NET Framework 4.8 targeting pack.
  3. Open `LocaleEmulator.sln`.
- 4. Perform Build action.
- 5. Clone and build the core libraries: https://github.com/xupefei/Locale-Emulator-Core
- 6. Copy LoaderDll.dll and LocaleEmulator.dll from Locale-Emulator-Core to Locale-Emulator build folder.
+ 4. Build the solution for `Release|Any CPU`.
+ 5. Clone and build the native core libraries: <https://github.com/xupefei/Locale-Emulator-Core>.
+ 6. Copy `LoaderDll.dll` and `LocaleEmulator.dll` from Locale-Emulator-Core to the Locale-Emulator build folder, for example `Build\Release`.
+
+As of the 2026 project refresh, the managed projects target .NET Framework 4.8 and are intended to be built with current MSBuild/Visual Studio tooling. Windows 10 and Windows 11 are the primary validation targets; older Windows versions may require legacy .NET Framework and OS updates.
 
 ## License ##
 

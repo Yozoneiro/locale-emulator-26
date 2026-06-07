@@ -9,19 +9,19 @@ namespace LEUpdater
 {
     internal static class ApplicationUpdater
     {
+        private const string UpdateManifestUrl = @"https://xupefei.github.io/Locale-Emulator/VersionInfo.xml";
         private static string url = string.Empty;
 
         internal static void CheckApplicationUpdate(string version, NotifyIcon notifyIcon)
         {
-            var url = @"http://xupefei.github.io/Locale-Emulator/VersionInfo.xml";
-
             try
             {
-                var client = new WebClientEx(10 * 1000);
-                var stream = client.DownloadDataStream(url);
-
                 var xmlContent = new XmlDocument();
-                xmlContent.Load(stream);
+                var client = new WebClientEx(10 * 1000);
+                using (var stream = client.DownloadDataStream(UpdateManifestUrl))
+                {
+                    xmlContent.Load(stream);
+                }
 
                 ProcessUpdate(xmlContent, notifyIcon);
             }
